@@ -3,6 +3,11 @@ package com.qtekfun.ultimategallery.feature.photoedit
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -10,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,10 +31,12 @@ import androidx.compose.material.icons.automirrored.outlined.Redo
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Compare
+import androidx.compose.material.icons.outlined.FitScreen
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -48,6 +56,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -59,6 +68,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
@@ -199,10 +210,12 @@ private fun EditorContent(
         onTap = viewModel::removeRegionAt,
         onEditText = panelActions.onEditText
     )
+    val zoom = rememberStageZoomState(state.item?.id)
     val stage: @Composable (Modifier) -> Unit = { m ->
         Box(m) {
-            EditorStage(state, viewModel.painter, comparing, stageActions, Modifier.fillMaxSize())
+            EditorStage(state, viewModel.painter, comparing, stageActions, zoom, Modifier.fillMaxSize())
             if (state.saving || state.rendering) LinearProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
+            ZoomFitButton(zoom, Modifier.align(Alignment.TopStart).padding(12.dp))
             if (state.hasChanges) CompareButton(onCompare, Modifier.align(Alignment.BottomEnd).padding(12.dp))
         }
     }
@@ -244,6 +257,27 @@ private fun ToolTabs(selected: EditorTool, enabled: Boolean, onSelect: (EditorTo
                 icon = { Icon(toolIcon(tool), contentDescription = null) },
                 label = { Text(label, maxLines = 1, style = MaterialTheme.typography.labelSmall) }
             )
+        }
+    }
+}
+
+/** While the stage is zoomed in: shows the zoom and goes back to the whole photo when pressed. */
+@Composable
+private fun ZoomFitButton(zoom: StageZoomState, modifier: Modifier = Modifier) {
+    val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
+    val fitLabel = stringResource(R.string.photo_edit_zoom_fit)
+    AnimatedVisibility(zoom.isZoomed, modifier, enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {
+        FilledTonalButton(
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                zoom.reset(scope)
+            },
+            contentPadding = PaddingValues(horizontal = 12.dp),
+            modifier = Modifier.semantics { contentDescription = fitLabel }
+        ) {
+            Icon(Icons.Outlined.FitScreen, contentDescription = null, modifier = Modifier.size(18.dp))
+            Text(stringResource(R.string.photo_edit_zoom_level, zoom.zoom), Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelLarge)
         }
     }
 }

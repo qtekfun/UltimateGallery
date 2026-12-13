@@ -3,7 +3,9 @@
   <string name="photo_edit_title">Editar foto</string>
   <string name="photo_edit_open">Editar foto</string>
   <string name="photo_edit_close">Cerrar el editor</string>
-  <string name="photo_edit_stage">Foto en edición</string>
+  <string name="photo_edit_stage">Foto en edición. Pellizca con dos dedos para ampliar</string>
+  <string name="photo_edit_zoom_fit">Ajustar a la pantalla</string>
+  <string name="photo_edit_zoom_level">%1$.1f×</string>
   <string name="photo_edit_compare">Mantén pulsado para comparar con el original</string>
   <string name="photo_edit_saved_as_copy">Guardada como copia PNG para conservar el fondo transparente</string>
   <string name="photo_edit_discard_title">¿Descartar los cambios?</string>

@@ -84,3 +84,4 @@ Execute all phases in order without pausing for review between them. Commit per 
 - [x] Blur and pixelate brush.
 - [x] Background tool.
 - [x] Viewer entry, EN/ES strings, release notes for 1.1.0 (first as 1.1.0-rc1 for device testing).
+- [x] Stage pinch zoom and pan in every tool; pinching never paints (1.1.0-rc2).

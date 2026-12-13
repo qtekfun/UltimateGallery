@@ -3,7 +3,9 @@
   <string name="photo_edit_title">Edit photo</string>
   <string name="photo_edit_open">Edit photo</string>
   <string name="photo_edit_close">Close the editor</string>
-  <string name="photo_edit_stage">Photo being edited</string>
+  <string name="photo_edit_stage">Photo being edited. Pinch with two fingers to zoom</string>
+  <string name="photo_edit_zoom_fit">Fit to screen</string>
+  <string name="photo_edit_zoom_level">%1$.1f×</string>
   <string name="photo_edit_compare">Hold to compare with the original</string>
   <string name="photo_edit_saved_as_copy">Saved as a PNG copy to keep the transparent background</string>
   <string name="photo_edit_discard_title">Discard your edits?</string>

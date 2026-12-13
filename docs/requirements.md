@@ -119,7 +119,8 @@ Camera capture, video watermarking, cloud sync, face or object search, custom tr
   on busy ones. There is no subject detection.
 - The editor works on photos up to 16 megapixels; larger photos are decoded at a power-of-two fraction (for example a 50 MP
   photo is edited at 12.5 MP).
-- The stage cannot be zoomed while drawing; fine work relies on brush size and undo.
+- The stage zooms up to 8x on the preview (at most 1600 px on the long side), so very close zoom looks soft; the saved photo
+  is rendered at full size.
 - Drawn items, text and brush strokes are flattened into the saved photo; they can't be edited after saving.
 
 ### 4.1 Known gaps (debt) of the wallpaper and device hiding features
