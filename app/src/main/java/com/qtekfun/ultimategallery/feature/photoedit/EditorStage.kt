@@ -4,21 +4,24 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateRotation
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -38,12 +41,16 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -75,22 +82,25 @@ internal class StageActions(
     val onEditText: (Long) -> Unit
 )
 
-private enum class Gesture { NONE, FREEHAND, SHAPE, SELECT, TAP }
-
-/** Where the photo sits on the stage: its top left corner and the stage pixels per preview pixel. */
-private data class Fit(val left: Float, val top: Float, val scale: Float, val width: Int, val height: Int) {
-    fun toPoint(p: Offset) = EditPoint((p.x - left) / (width * scale), (p.y - top) / (height * scale))
-
-    fun contains(p: Offset) = p.x in left..left + width * scale && p.y in top..top + height * scale
-}
+private enum class Gesture { NONE, VIEW, FREEHAND, SHAPE, SELECT, TAP }
 
 /**
  * The photo being edited: the rendered base, the annotations drawn live with the same [painter] the saved photo uses, the
  * gesture in progress and the selection. A checkerboard shows through transparent parts. With [comparing], the untouched
  * photo is shown instead.
+ *
+ * One finger paints, draws or moves items, as the tool says; two fingers always zoom and pan the stage ([zoom]). A stroke
+ * that a second finger interrupts right away is dropped, so pinching never paints.
  */
 @Composable
-internal fun EditorStage(state: PhotoEditorState, painter: AnnotationPainter, comparing: Boolean, actions: StageActions, modifier: Modifier = Modifier) {
+internal fun EditorStage(
+    state: PhotoEditorState,
+    painter: AnnotationPainter,
+    comparing: Boolean,
+    actions: StageActions,
+    zoom: StageZoomState,
+    modifier: Modifier = Modifier
+) {
     val preview = state.preview ?: return
     val density = LocalDensity.current
     val pad = with(density) { STAGE_PAD.toPx() }
@@ -100,6 +110,8 @@ internal fun EditorStage(state: PhotoEditorState, painter: AnnotationPainter, co
     val checker = rememberChecker(with(density) { CHECKER_CELL.toPx() })
     val selectionColor = MaterialTheme.colorScheme.primary
     val description = stringResource(R.string.photo_edit_stage)
+    val fitLabel = stringResource(R.string.photo_edit_zoom_fit)
+    val scope = rememberCoroutineScope()
 
     var livePoints by remember { mutableStateOf<List<EditPoint>?>(null) }
     var liveShape by remember { mutableStateOf<Pair<EditPoint, EditPoint>?>(null) }
@@ -107,24 +119,44 @@ internal fun EditorStage(state: PhotoEditorState, painter: AnnotationPainter, co
     val current by rememberUpdatedState(state)
     val currentActions by rememberUpdatedState(actions)
 
-    BoxWithConstraints(modifier) {
-        val stageW = constraints.maxWidth.toFloat()
-        val stageH = constraints.maxHeight.toFloat()
-        val scale = min((stageW - 2 * pad) / preview.width, (stageH - 2 * pad) / preview.height).coerceAtLeast(0.01f)
-        val fit = Fit((stageW - preview.width * scale) / 2f, (stageH - preview.height * scale) / 2f, scale, preview.width, preview.height)
+    BoxWithConstraints(modifier.clipToBounds()) {
+        val frame = StageFrame(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), preview.width, preview.height, pad)
+        SideEffect { zoom.frame = frame }
+        val fit = zoom.viewport.fit(frame)
         val currentFit by rememberUpdatedState(fit)
 
-        val input = Modifier.pointerInput(gesture) {
+        val input = Modifier.pointerInput(gesture, zoom) {
             when (gesture) {
-                Gesture.FREEHAND -> freehand({ currentFit }, { livePoints = it }) { currentActions.onStroke(it) }
-                Gesture.SHAPE -> shape({ currentFit }, { liveShape = it }) { a, b -> currentActions.onShape(a, b) }
-                Gesture.SELECT -> select({ currentFit }, { current }, { currentActions }, slop)
-                Gesture.TAP -> detectTapGestures { p -> if (currentFit.contains(p)) currentActions.onTap(currentFit.toPoint(p)) }
+                Gesture.FREEHAND -> freehand(zoom, { currentFit }, { livePoints = it }) { currentActions.onStroke(it) }
+                Gesture.SHAPE -> shape(zoom, { currentFit }, { liveShape = it }) { a, b -> currentActions.onShape(a, b) }
+                Gesture.SELECT -> select(zoom, { currentFit }, { current }, { currentActions }, slop)
+                Gesture.TAP -> tap(zoom) { p -> if (currentFit.contains(p)) currentActions.onTap(currentFit.toPoint(p)) }
+                Gesture.VIEW -> awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false)
+                    navigate(zoom, null)
+                }
                 Gesture.NONE -> Unit
             }
         }
+        // Double tap zooms only where a tap does nothing else.
+        val doubleTap = if (gesture == Gesture.VIEW) {
+            Modifier.pointerInput(zoom) { detectTapGestures(onDoubleTap = { p -> zoom.toggle(scope, p) }) }
+        } else {
+            Modifier
+        }
+        val semantics = Modifier.semantics {
+            contentDescription = description
+            if (zoom.isZoomed) {
+                customActions = listOf(
+                    CustomAccessibilityAction(fitLabel) {
+                        zoom.reset(scope)
+                        true
+                    }
+                )
+            }
+        }
 
-        Canvas(Modifier.fillMaxSize().semantics { contentDescription = description }.then(input)) {
+        Canvas(Modifier.fillMaxSize().then(semantics).then(doubleTap).then(input)) {
             val w = preview.width * fit.scale
             val h = preview.height * fit.scale
             clipRect(fit.left, fit.top, fit.left + w, fit.top + h) {
@@ -165,7 +197,7 @@ private fun gestureFor(state: PhotoEditorState): Gesture = when {
     state.tool == EditorTool.BLUR -> Gesture.FREEHAND
     state.tool == EditorTool.BACKGROUND && state.background.mode == BackgroundMode.TAP -> Gesture.TAP
     state.tool == EditorTool.BACKGROUND -> Gesture.FREEHAND
-    else -> Gesture.NONE
+    else -> Gesture.VIEW
 }
 
 private fun brushWidth(state: PhotoEditorState): Float = if (state.tool == EditorTool.BLUR) state.cover.width else state.background.brushWidth
@@ -176,60 +208,169 @@ private fun brushColor(state: PhotoEditorState): Color = when {
     else -> Color.White
 }
 
-private suspend fun PointerInputScope.freehand(fit: () -> Fit, onLive: (List<EditPoint>?) -> Unit, onDone: (List<EditPoint>) -> Unit) {
+/** Zooms and pans the stage with the fingers down, starting with [first] if given, until every finger is lifted. */
+private suspend fun AwaitPointerEventScope.navigate(zoom: StageZoomState, first: PointerEvent?) {
+    var event = first ?: awaitPointerEvent()
+    while (true) {
+        val centroid = event.calculateCentroid(useCurrent = true)
+        if (centroid != Offset.Unspecified) zoom.transform(centroid, event.calculatePan(), event.calculateZoom())
+        event.changes.forEach { if (it.positionChanged()) it.consume() }
+        if (event.changes.none { it.pressed }) return
+        event = awaitPointerEvent()
+    }
+}
+
+/** A one-finger line from [onStart] through [onMove]. A second finger turns it into a pinch: the line is then finished or dropped. */
+private suspend fun PointerInputScope.oneFingerOrPinch(
+    zoom: StageZoomState,
+    onStart: (Offset) -> Unit,
+    onMove: (Offset) -> Unit,
+    onShow: () -> Unit,
+    onCancel: () -> Unit,
+    onFinish: () -> Unit
+) {
+    val touchSlop = viewConfiguration.touchSlop
     awaitEachGesture {
         val down = awaitFirstDown()
         down.consume()
-        val points = mutableListOf(fit().toPoint(down.position))
-        var last = down.position
-        onLive(points.toList())
-        drag(down.id) { change ->
-            if ((change.position - last).getDistance() >= MIN_STEP_PX) {
-                points += fit().toPoint(change.position)
-                last = change.position
-                onLive(points.toList())
+        onStart(down.position)
+        var travelled = 0f
+        var shown = false
+        while (true) {
+            val event = awaitPointerEvent()
+            val elapsed = (event.changes.maxOfOrNull { it.uptimeMillis } ?: down.uptimeMillis) - down.uptimeMillis
+            if (event.changes.count { it.pressed } >= 2) {
+                if (keepStrokeOnPinch(elapsed, travelled, touchSlop)) onFinish() else onCancel()
+                navigate(zoom, event)
+                return@awaitEachGesture
             }
-            change.consume()
+            val change = event.changes.firstOrNull { it.id == down.id }
+            if (change == null || !change.pressed) {
+                onFinish()
+                return@awaitEachGesture
+            }
+            if (change.positionChanged()) {
+                travelled += (change.position - change.previousPosition).getDistance()
+                onMove(change.position)
+                change.consume()
+            }
+            if (!shown && showStroke(elapsed, travelled, touchSlop)) {
+                shown = true
+                onShow()
+            }
         }
-        onLive(null)
-        onDone(points)
     }
 }
 
-private suspend fun PointerInputScope.shape(fit: () -> Fit, onLive: (Pair<EditPoint, EditPoint>?) -> Unit, onDone: (EditPoint, EditPoint) -> Unit) {
+private suspend fun PointerInputScope.freehand(zoom: StageZoomState, fit: () -> Fit, onLive: (List<EditPoint>?) -> Unit, onDone: (List<EditPoint>) -> Unit) {
+    val points = mutableListOf<EditPoint>()
+    var last = Offset.Zero
+    var shown = false
+    oneFingerOrPinch(
+        zoom,
+        onStart = { p ->
+            points.clear()
+            points += fit().toPoint(p)
+            last = p
+            shown = false
+        },
+        onMove = { p ->
+            if ((p - last).getDistance() >= MIN_STEP_PX) {
+                points += fit().toPoint(p)
+                last = p
+                if (shown) onLive(points.toList())
+            }
+        },
+        onShow = {
+            shown = true
+            onLive(points.toList())
+        },
+        onCancel = { onLive(null) },
+        onFinish = {
+            onLive(null)
+            onDone(points.toList())
+        }
+    )
+}
+
+private suspend fun PointerInputScope.shape(
+    zoom: StageZoomState,
+    fit: () -> Fit,
+    onLive: (Pair<EditPoint, EditPoint>?) -> Unit,
+    onDone: (EditPoint, EditPoint) -> Unit
+) {
+    var start = EditPoint(0f, 0f)
+    var end = start
+    var shown = false
+    oneFingerOrPinch(
+        zoom,
+        onStart = { p ->
+            start = fit().toPoint(p)
+            end = start
+            shown = false
+        },
+        onMove = { p ->
+            end = fit().toPoint(p)
+            if (shown) onLive(start to end)
+        },
+        onShow = {
+            shown = true
+            onLive(start to end)
+        },
+        onCancel = { onLive(null) },
+        onFinish = {
+            onLive(null)
+            onDone(start, end)
+        }
+    )
+}
+
+/** A tap reports where it landed; a drag or a pinch moves and zooms the stage instead. */
+private suspend fun PointerInputScope.tap(zoom: StageZoomState, onTap: (Offset) -> Unit) {
+    val touchSlop = viewConfiguration.touchSlop
     awaitEachGesture {
         val down = awaitFirstDown()
-        down.consume()
-        val start = fit().toPoint(down.position)
-        var end = start
-        onLive(start to end)
-        drag(down.id) { change ->
-            end = fit().toPoint(change.position)
-            onLive(start to end)
-            change.consume()
+        var travelled = 0f
+        while (true) {
+            val event = awaitPointerEvent()
+            val change = event.changes.firstOrNull { it.id == down.id }
+            if (event.changes.count { it.pressed } >= 2 || change == null || travelled > touchSlop) {
+                navigate(zoom, event)
+                return@awaitEachGesture
+            }
+            if (!change.pressed) {
+                if (!change.isConsumed) onTap(change.position)
+                return@awaitEachGesture
+            }
+            travelled += (change.position - change.previousPosition).getDistance()
         }
-        onLive(null)
-        onDone(start, end)
     }
 }
 
-/** Picks an item with one finger, moves it, and with two fingers scales and turns it. Tapping a selected text edits it. */
-private suspend fun PointerInputScope.select(fit: () -> Fit, state: () -> PhotoEditorState, actions: () -> StageActions, slop: Float) {
+/**
+ * Picks an item with one finger, moves it, and with two fingers scales and turns it. Tapping a selected text edits it.
+ * Starting away from every item moves and zooms the stage instead.
+ */
+private suspend fun PointerInputScope.select(zoom: StageZoomState, fit: () -> Fit, state: () -> PhotoEditorState, actions: () -> StageActions, slop: Float) {
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false)
         val f = fit()
         val before = state().selectedId
-        val id = actions().onSelectAt(f.toPoint(down.position), slop / f.scale) ?: return@awaitEachGesture
+        val id = actions().onSelectAt(f.toPoint(down.position), slop / f.scale)
+        if (id == null) {
+            navigate(zoom, null)
+            return@awaitEachGesture
+        }
         down.consume()
         var moved = false
         do {
             val event = awaitPointerEvent()
             val pan = event.calculatePan()
-            val zoom = event.calculateZoom()
+            val zoomBy = event.calculateZoom()
             val rotation = event.calculateRotation()
-            if (pan != Offset.Zero || zoom != 1f || rotation != 0f) {
-                if (pan.getDistance() > 0f || zoom != 1f || rotation != 0f) moved = true
-                actions().onTransform(pan.x / (f.width * f.scale), pan.y / (f.height * f.scale), zoom, rotation)
+            if (pan != Offset.Zero || zoomBy != 1f || rotation != 0f) {
+                if (pan.getDistance() > 0f || zoomBy != 1f || rotation != 0f) moved = true
+                actions().onTransform(pan.x / (f.width * f.scale), pan.y / (f.height * f.scale), zoomBy, rotation)
             }
             event.changes.forEach { if (it.positionChanged()) it.consume() }
         } while (event.changes.any { it.pressed })
