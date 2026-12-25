@@ -1,0 +1,5 @@
+Correcciones del editor de fotos (versión previa).
+
+- Pellizca con dos dedos para ampliar la foto en cualquier herramienta y arrastra con dos dedos para moverte. Pellizcar ya no pinta, difumina ni dibuja.
+- Al pintar con zoom, el trazo cae bajo tu dedo: puedes pixelar detalles pequeños.
+- Doble toque amplía en Ajustes y Filtros; el botón de zoom vuelve a la foto entera.

@@ -3,6 +3,14 @@
 All notable changes to UltimateGallery. Versions follow [SemVer](https://semver.org/); the
 same text is kept under `fastlane/metadata/android/*/changelogs` for F-Droid.
 
+## [1.1.0-rc2]
+
+Photo editor fixes (pre-release).
+
+- Pinch with two fingers to zoom into the photo in every editor tool, and drag with two fingers to move around. Pinching no longer paints, blurs or draws.
+- Painting while zoomed in lands under your finger, so you can pixelate small details.
+- Double tap zooms in Adjust and Filters; the zoom button goes back to the whole photo.
+
 ## [1.1.0-rc1]
 
 Photo editor (pre-release).

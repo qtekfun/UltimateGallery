@@ -144,6 +144,9 @@ A `CoroutineWorker` runs the batch as a foreground service with a progress notif
 - `feature/photoedit`: `PhotoEditorScreen` (stage + tool tabs: Adjust, Filters, Draw, Text, Blur, Background; side panel in
   landscape), `PhotoEditorViewModel` (document, tool settings, `SnapshotHistory<PhotoEdit>` undo/redo with slider coalescing,
   preview rendering, save), discard confirmation on back. A checkerboard is drawn behind the image so transparency is visible.
+  The stage zoom (`StageViewport`, `StageZoomState`) is view state only: one finger paints, draws or moves items; two fingers
+  always zoom (1x to 8x, around the fingers) and pan within bounds. A stroke interrupted by a second finger within 150 ms or
+  before it travels the touch slop is dropped, so pinching never paints. Double tap zooms in tools where a tap does nothing.
 
 ## 11. Motion and polish
 - Material 3 Expressive shapes and motion springs, subtle haptics (snap, selection, rotation detent).
