@@ -3,6 +3,10 @@
 All notable changes to UltimateGallery. Versions follow [SemVer](https://semver.org/); the
 same text is kept under `fastlane/metadata/android/*/changelogs` for F-Droid.
 
+## [1.1.0-rc5]
+
+- The name under the icon follows the phone's language: Galería in Spanish.
+
 ## [1.1.0-rc4]
 
 - New app icon, in the style of the other apps of the suite.

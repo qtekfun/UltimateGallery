@@ -229,4 +229,5 @@
   </plurals>
   <string name="backup_invalid">Ese archivo no es una copia de ajustes de UltimateGallery</string>
   <string name="backup_failed">No se pudo leer o escribir el archivo</string>
+    <string name="launcher_name">Galería</string>
 </resources>
