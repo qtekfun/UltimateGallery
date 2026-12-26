@@ -180,6 +180,12 @@ androidComponents {
 }
 
 dependencies {
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") {
+            because("other libraries ask for one with a known vulnerability (GHSA-xxph-c9ww-hj94)")
+        }
+    }
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
