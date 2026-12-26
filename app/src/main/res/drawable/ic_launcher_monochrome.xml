@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon in one colour, for themed icons, which only keep the alpha. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-  <path
-      android:fillColor="#FFFFFF"
-      android:fillType="evenOdd"
-      android:pathData="M30,32 h48 a4,4 0 0 1 4,4 v36 a4,4 0 0 1 -4,4 h-48 a4,4 0 0 1 -4,-4 v-36 a4,4 0 0 1 4,-4 z M30,36 v36 h48 v-36 z" />
-  <path
-      android:fillColor="#FFFFFF"
-      android:pathData="M30,72 L44,54 L56,66 L64,58 L78,72 z" />
-  <path
-      android:fillColor="#FFFFFF"
-      android:pathData="M66,42 m-5,0 a5,5 0 1 0 10,0 a5,5 0 1 0 -10,0" />
+    <path
+        android:fillAlpha="0.6"
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M31.26,38.39L36.11,37.36Q35.9,37.51 35.7,37.69Q33.16,39.82 32.87,43.12L30.9,65.58L26.64,45.5C25.95,42.26 28.02,39.08 31.26,38.39ZM42.73,35.95L60.6,32.15C63.84,31.46 67.03,33.53 67.72,36.77L68.01,38.16L42.73,35.95Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M41.36,37.84L73.24,40.63C76.54,40.91 78.98,43.82 78.69,47.13L76.69,70.04C76.4,73.34 73.49,75.78 70.19,75.49L38.31,72.7C35.01,72.41 32.57,69.5 32.86,66.2L34.86,43.29C35.15,39.99 38.06,37.55 41.36,37.84ZM36.12,69L72.98,72.22L73.11,70.73L64.78,60.46C63.96,59.48 62.52,59.31 61.5,60.08L57.2,63.31L50.58,54.1C50.15,53.56 49.52,53.22 48.83,53.18C48.14,53.14 47.47,53.4 46.98,53.89L36.52,64.52ZM62.01,49.68C61.8,52.1 63.59,54.24 66.01,54.45C68.43,54.66 70.56,52.87 70.77,50.45C70.99,48.03 69.19,45.89 66.77,45.68C64.35,45.47 62.22,47.26 62.01,49.68Z" />
 </vector>

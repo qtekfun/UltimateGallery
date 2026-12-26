@@ -3,6 +3,10 @@
 All notable changes to UltimateGallery. Versions follow [SemVer](https://semver.org/); the
 same text is kept under `fastlane/metadata/android/*/changelogs` for F-Droid.
 
+## [1.1.0-rc4]
+
+- New app icon, in the style of the other apps of the suite.
+
 ## [1.1.0-rc3]
 
 - The icon on the home screen now says Gallery. The app keeps its full name, UltimateGallery, in the system settings and inside the app.

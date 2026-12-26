@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Two photos, the front one with a sun and hills. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-  <!-- Photo card -->
-  <path
-      android:fillColor="#F4F1EA"
-      android:pathData="M30,32 h48 a4,4 0 0 1 4,4 v36 a4,4 0 0 1 -4,4 h-48 a4,4 0 0 1 -4,-4 v-36 a4,4 0 0 1 4,-4 z" />
-  <!-- Hills -->
-  <path
-      android:fillColor="#3E8E7E"
-      android:pathData="M26,72 L44,50 L56,64 L64,56 L82,76 v-0 a4,4 0 0 1 -4,0 h-48 a4,4 0 0 1 -4,-4 z" />
-  <!-- Sun -->
-  <path
-      android:fillColor="#F2A93B"
-      android:pathData="M66,42 m-5,0 a5,5 0 1 0 10,0 a5,5 0 1 0 -10,0" />
-  <!-- Watermark stripe -->
-  <path
-      android:fillColor="#CCFFFFFF"
-      android:pathData="M34,70 L56,48 L62,48 L40,70 z" />
+    <path
+        android:fillColor="#FFE4487F"
+        android:fillType="evenOdd"
+        android:pathData="M31.26,38.39L36.11,37.36Q35.9,37.51 35.7,37.69Q33.16,39.82 32.87,43.12L30.9,65.58L26.64,45.5C25.95,42.26 28.02,39.08 31.26,38.39ZM42.73,35.95L60.6,32.15C63.84,31.46 67.03,33.53 67.72,36.77L68.01,38.16L42.73,35.95Z" />
+    <path
+        android:fillColor="#FF6B0F3A"
+        android:pathData="M41.36,37.84L73.24,40.63C76.54,40.91 78.98,43.82 78.69,47.13L76.69,70.04C76.4,73.34 73.49,75.78 70.19,75.49L38.31,72.7C35.01,72.41 32.57,69.5 32.86,66.2L34.86,43.29C35.15,39.99 38.06,37.55 41.36,37.84Z" />
+    <path
+        android:fillColor="#FFFFC83D"
+        android:pathData="M62.01,49.68C62.22,47.26 64.35,45.47 66.77,45.68C69.19,45.89 70.99,48.03 70.77,50.45C70.56,52.87 68.43,54.66 66.01,54.45C63.59,54.24 61.8,52.1 62.01,49.68Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36.12,69L36.52,64.52L46.98,53.89C47.47,53.4 48.14,53.14 48.83,53.18C49.52,53.22 50.15,53.56 50.58,54.1L57.2,63.31L61.5,60.08C62.52,59.31 63.96,59.48 64.78,60.46L73.11,70.73L72.98,72.22L36.12,69Z" />
 </vector>
