@@ -35,6 +35,16 @@ jobs:
       - name: Release notes for the current version (CHANGELOG.md and F-Droid changelogs)
         run: scripts/release-notes.sh
 
+      # Robolectric downloads its Android jars while the tests run, outside Gradle's cache, and Maven
+      # Central sometimes refuses them. A partial match is still useful: only what is missing gets
+      # downloaded.
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-${{ runner.os }}-
+
       - name: Lint, static analysis, unit tests and debug build
         run: ./gradlew check assembleDebug
 
