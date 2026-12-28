@@ -40,13 +40,13 @@ fun versionCodeOf(version: String): Int {
 val releaseKeystore: String? = System.getenv("UG_KEYSTORE_FILE")
 
 android {
-    namespace = "com.qtekfun.ultimategallery"
+    namespace = "com.alforjadigital.ultimategallery"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "com.qtekfun.ultimategallery"
+        applicationId = "com.alforjadigital.ultimategallery"
         minSdk = 31
         targetSdk = 37
         versionCode = versionCodeOf(appVersion)

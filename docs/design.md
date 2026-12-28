@@ -14,7 +14,7 @@
 Single Gradle module `app`, clean package boundaries (split into modules later only if build time requires it):
 
 ```
-com.qtekfun.ultimategallery
+com.alforjadigital.ultimategallery
 ├─ core/        design system, theme, motion, haptics, utils
 ├─ data/
 │  ├─ media/    MediaStore repository, paging, observers, file ops
