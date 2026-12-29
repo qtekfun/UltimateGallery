@@ -1,6 +1,6 @@
 # UltimateGallery — Requirements
 
-Package: `com.qtekfun.ultimategallery` · Kotlin + Jetpack Compose · Material 3 Expressive with dynamic color · minSdk 31 · code, repo and docs in English · UI in Spanish and English.
+Package: `com.alforjadigital.ultimategallery` · Kotlin + Jetpack Compose · Material 3 Expressive with dynamic color · minSdk 31 · code, repo and docs in English · UI in Spanish and English.
 
 Part of the Ultimate family (UltimateDeck, UltimateTasks, UltimateCalendar, UltimateKeys). Built from scratch. Functionally inspired by EasyWatermark (Apache-2.0); no code or design copied. Credit it in the About screen.
 

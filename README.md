@@ -5,7 +5,7 @@ photos, place one watermark with your fingers (position, size, rotation), previe
 and export them all. Built for product photos (for example online marketplace listings), and growing into a
 complete gallery.
 
-Part of the Ultimate family of apps. Package: `com.qtekfun.ultimategallery`.
+Part of the Ultimate family of apps. Package: `com.alforjadigital.ultimategallery`.
 
 ## Highlights
 
