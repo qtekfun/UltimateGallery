@@ -28,7 +28,7 @@ Builds:
     gradle:
       - yes
 
-# AllowedAPKSigningKeys: TODO_SHA256_OF_THE_RELEASE_CERTIFICATE
+# AllowedAPKSigningKeys: 810a63a91093894eff4b76dccc24e19d279554d0e6c9d9730690ef11a87a68a2
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$
