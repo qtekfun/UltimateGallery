@@ -3,6 +3,10 @@
 All notable changes to UltimateGallery. Versions follow [SemVer](https://semver.org/); the
 same text is kept under `fastlane/metadata/android/*/changelogs` for F-Droid.
 
+## [1.1.0-rc6]
+
+- New package name: `com.alforjadigital.ultimategallery`. Android sees a new app: it installs next to the old one and does not take its data.
+
 ## [1.1.0-rc5]
 
 - The name under the icon follows the phone's language: Galería in Spanish.
