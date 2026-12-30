@@ -25,7 +25,7 @@ Part of the Ultimate family of apps. Package: `com.alforjadigital.ultimategaller
 
 ## Status
 
-Version 1.0 is out. Releases, with the signed APK attached, are published on the GitHub releases page;
+Version 1.0 is out. Releases, with the signed APK attached, are linked from <https://alforjadigital.com>;
 F-Droid submission is next.
 
 ## Build

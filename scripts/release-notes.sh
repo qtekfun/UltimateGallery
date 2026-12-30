@@ -14,12 +14,12 @@ if [ -z "$notes" ]; then
   exit 1
 fi
 
-# Version code as in app/build.gradle.kts: (MAJOR*10000 + MINOR*100 + PATCH) * 100 + (rc number, or 99).
-if [[ ! "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-rc\.?([0-9]+))?$ ]]; then
-  echo "error: '$version' is not MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-rcN" >&2
+# Version code as in app/build.gradle.kts: (MAJOR*10000 + MINOR*100 + PATCH) * 100 + 99.
+if [[ ! "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+  echo "error: '$version' is not MAJOR.MINOR.PATCH" >&2
   exit 1
 fi
-code=$(( (BASH_REMATCH[1] * 10000 + BASH_REMATCH[2] * 100 + BASH_REMATCH[3]) * 100 + ${BASH_REMATCH[5]:-99} ))
+code=$(( (BASH_REMATCH[1] * 10000 + BASH_REMATCH[2] * 100 + BASH_REMATCH[3]) * 100 + 99 ))
 for locale in en-US es-ES; do
   file="fastlane/metadata/android/$locale/changelogs/$code.txt"
   if [ ! -s "$file" ]; then
