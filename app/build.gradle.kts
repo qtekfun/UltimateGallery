@@ -92,7 +92,7 @@ android {
             test.systemProperty("robolectric.dependency.repo.id", "maven-central-mirror")
             test.systemProperty(
                 "robolectric.dependency.repo.url",
-                "https://maven-central.storage-download.googleapis.com/maven2",
+                "https://maven-central.storage-download.googleapis.com/maven2"
             )
         }
     }
