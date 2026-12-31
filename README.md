@@ -11,7 +11,7 @@ Part of the Ultimate family of apps. Package: `com.alforjadigital.ultimategaller
 
 - Folder-based gallery on top of MediaStore, live updates, pinch-to-resize grids, drag-to-select.
 - Hidden folders: app-only by default (nothing is touched on disk), or on the whole device with a
-  `.nomedia` file when you ask for it (this one option needs "All files access").
+  `.nomedia` file when you ask for it (you choose the folder in Android's own picker: no access to all files).
 - Watermark editor: image/logo, text and tiled marks; one finger moves, two fingers scale and rotate;
   snapping guides with haptics; independent portrait and landscape placements stored as fractions of the
   image, so the mark lands in the same relative spot on every photo whatever its resolution.

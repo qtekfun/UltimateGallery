@@ -19,6 +19,7 @@ It gathers everything of the release candidates of 1.1.0.
 - Blur or pixelate faces, plates or anything else with a brush.
 - Remove the background without any network or model: automatic for plain backgrounds, tap to remove areas, brushes to erase or restore, and soft edges. Keep it transparent (saved as PNG) or fill it with a color.
 - One undo history for every tool, press and hold to compare with the original, and your save setting (copy, overwrite or ask).
+- Hiding a folder on the whole device no longer needs access to all files: you choose that folder in Android's own picker, and the app reaches nothing else. To show a folder you hid with an earlier version, choose it once.
 - Built, signed and published from the project's own server.
 
 ## [1.0.1]

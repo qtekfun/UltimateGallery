@@ -6,10 +6,11 @@
   <string name="hide_on_device_title">Hide “%1$s” on the device?</string>
   <string name="hide_on_device_body">A hidden .nomedia file is added to the folder. Its photos and videos stop appearing in every gallery app, this one included, and cloud backup apps may stop uploading them. Nothing is deleted or changed, and you can show the folder again from Settings → Folders.</string>
   <string name="hide_on_device_confirm">Hide on device</string>
-  <string name="all_files_access_title">Allow access to all files?</string>
-  <string name="all_files_access_body">Android only lets an app create or delete a .nomedia file in another folder with “All files access”. UltimateGallery uses it for nothing else: it never reads, changes or uploads your files.</string>
-  <string name="all_files_access_open">Open settings</string>
-  <string name="all_files_access_denied">Not done: all files access wasn\'t granted</string>
+  <string name="folder_access_title">Choose “%1$s” in the next screen</string>
+  <string name="folder_access_body">Android opens its folder picker at this folder. Tap “Use this folder” and then “Allow”. UltimateGallery only gets access to that folder, to add or delete its .nomedia file: it never changes or uploads your photos.</string>
+  <string name="folder_access_open">Continue</string>
+  <string name="folder_access_denied">Not done: the folder wasn\'t chosen</string>
+  <string name="folder_access_wrong">Not done: another folder was chosen</string>
   <string name="folder_hidden_on_device">“%1$s” is hidden on the device</string>
   <string name="folder_shown_on_device">“%1$s” is visible again</string>
   <string name="device_hide_not_allowed">This folder can\'t be hidden on the device</string>
