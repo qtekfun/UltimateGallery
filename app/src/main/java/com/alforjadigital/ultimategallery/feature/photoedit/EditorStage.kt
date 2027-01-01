@@ -415,5 +415,5 @@ private fun rememberChecker(cell: Float): ShaderBrush = remember(cell) {
     val dark = 0xFFBDBDBD.toInt()
     val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     for (y in 0 until size) for (x in 0 until size) bitmap.setPixel(x, y, if ((x < half) == (y < half)) light else dark)
-    ShaderBrush(ImageShader(bitmap.asImageBitmap() as ImageBitmap, TileMode.Repeated, TileMode.Repeated))
+    ShaderBrush(ImageShader(bitmap.asImageBitmap(), TileMode.Repeated, TileMode.Repeated))
 }

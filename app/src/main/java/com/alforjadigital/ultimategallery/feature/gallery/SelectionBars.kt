@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.DriveFileMove
 import androidx.compose.material.icons.outlined.DriveFileRenameOutline
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Share
@@ -62,7 +62,7 @@ fun SelectionBar(actions: SelectionActions, modifier: Modifier = Modifier) {
             Spacer(Modifier.width(8.dp))
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 actions.onShare?.let { BarIcon(Icons.Outlined.Share, R.string.share, it) }
-                actions.onMove?.let { BarIcon(Icons.Outlined.DriveFileMove, R.string.move, it) }
+                actions.onMove?.let { BarIcon(Icons.AutoMirrored.Outlined.DriveFileMove, R.string.move, it) }
                 actions.onCopy?.let { BarIcon(Icons.Outlined.ContentCopy, R.string.copy, it) }
                 actions.onDelete?.let { BarIcon(Icons.Outlined.Delete, R.string.delete, it) }
                 actions.onInfo?.let { BarIcon(Icons.Outlined.Info, R.string.info, it) }

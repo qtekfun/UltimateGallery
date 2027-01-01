@@ -15,7 +15,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,10 +26,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alforjadigital.ultimategallery.BuildConfig
 import com.alforjadigital.ultimategallery.R
+import com.alforjadigital.ultimategallery.core.ui.ValueSlider
 import com.alforjadigital.ultimategallery.data.prefs.SaveBehavior
 import com.alforjadigital.ultimategallery.data.prefs.ThemeMode
 import com.alforjadigital.ultimategallery.feature.gallery.MAX_FOLDER_COLUMNS
@@ -130,7 +130,7 @@ private fun ColumnsSlider(label: String, value: Int, min: Int, max: Int, onChang
             Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
             Text(value.toString(), style = MaterialTheme.typography.bodyLarge)
         }
-        Slider(value = value.toFloat(), onValueChange = { onChange(it.roundToInt()) }, valueRange = min.toFloat()..max.toFloat(), steps = max - min - 1)
+        ValueSlider(value = value.toFloat(), onValueChange = { onChange(it.roundToInt()) }, valueRange = min.toFloat()..max.toFloat(), steps = max - min - 1)
     }
 }
 

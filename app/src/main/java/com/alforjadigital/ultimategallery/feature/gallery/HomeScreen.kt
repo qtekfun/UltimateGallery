@@ -26,11 +26,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Videocam
-import androidx.compose.material.icons.outlined.ViewList
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.WaterDrop
@@ -55,7 +55,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -74,10 +73,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alforjadigital.ultimategallery.R
 import com.alforjadigital.ultimategallery.core.ui.MediaThumb
+import com.alforjadigital.ultimategallery.core.ui.rememberFullSheetState
 import com.alforjadigital.ultimategallery.data.folders.AppFolderCatalog
 import com.alforjadigital.ultimategallery.data.folders.AppFolderEntry
 import com.alforjadigital.ultimategallery.data.folders.DetectedAppFolders
@@ -181,7 +181,7 @@ fun HomeScreen(
                     (state as? HomeState.Loaded)?.let { loaded ->
                         IconButton(onClick = { viewModel.toggleMode(loaded.mode) }) {
                             if (loaded.mode == HomeViewMode.GRID) {
-                                Icon(Icons.Outlined.ViewList, stringResource(R.string.view_as_list))
+                                Icon(Icons.AutoMirrored.Outlined.ViewList, stringResource(R.string.view_as_list))
                             } else {
                                 Icon(Icons.Outlined.GridView, stringResource(R.string.view_as_grid))
                             }
@@ -370,7 +370,7 @@ private fun HideMenu(folder: Folder, hide: FolderHideActions, expanded: Boolean,
 @Composable
 private fun AppFoldersOfferSheet(offer: List<DetectedAppFolders>, onApply: (Set<String>) -> Unit, onDismiss: () -> Unit) {
     var checked by remember(offer) { mutableStateOf(offer.map { it.entry.id }.filter { it == AppFolderCatalog.WHATSAPP }.toSet()) }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberFullSheetState()) {
         Column(Modifier.navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 16.dp)) {
             Text(stringResource(R.string.app_folders_offer_title), style = MaterialTheme.typography.titleLarge)
             Text(

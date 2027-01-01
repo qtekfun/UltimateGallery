@@ -14,13 +14,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alforjadigital.ultimategallery.R
+import com.alforjadigital.ultimategallery.core.ui.rememberFullSheetState
 import com.alforjadigital.ultimategallery.feature.files.InfoMetadataActions
 import java.util.Date
 import java.util.Locale
@@ -29,7 +29,7 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InfoSheet(details: MediaDetails, onDismiss: () -> Unit, onShareWithoutMetadata: (() -> Unit)? = null, onSaveCopyWithoutMetadata: (() -> Unit)? = null) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberFullSheetState()) {
         InfoSheetContent(details, onShareWithoutMetadata, onSaveCopyWithoutMetadata)
     }
 }
