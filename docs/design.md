@@ -95,11 +95,12 @@ A `CoroutineWorker` runs the batch as a foreground service with a progress notif
 - First-run sheet offers detected app folders, WhatsApp pre-checked, nothing applied without confirmation.
 
 ### 8b. Hiding on the whole device (`.nomedia`)
-- `DeviceHidingRepository` (`data/folders`) creates or deletes an empty `.nomedia` with plain file I/O, which on Android 11+ needs `MANAGE_EXTERNAL_STORAGE` ("All files access"). Chosen over a per-folder SAF tree grant for a single, predictable grant; the permission is requested only from the hide/show flow (`rememberAllFilesAccessGate`), with an explanation first.
+- `DeviceHidingRepository` (`data/folders`) creates or deletes an empty `.nomedia` through the Storage Access Framework. The first time, `FolderAccessDialog` explains it and opens the system's folder picker (`ACTION_OPEN_DOCUMENT_TREE`) at that folder; the grant is kept, and a grant on a folder above is enough. There is no `MANAGE_EXTERNAL_STORAGE`: Google Play does not allow it for photos and videos.
+- `DeviceFolderIds` turns the path of a folder into the identifier of the picker (`primary:Pictures/Trips`). The marker is created with an unknown type, because with a known one the provider adds an extension to the name; the name of the result is checked.
 - The folder's directory is resolved from the MediaStore (`VOLUME_NAME` + `RELATIVE_PATH` of one item of the bucket → `StorageManager.getStorageVolume(uri).directory`). After writing, `MediaScannerConnection.scanFile` rescans the folder (bounded wait).
 - Room table `device_hidden_folder(path PK, name, relativePath, hiddenAt)` (migration 2→3) keeps the folders hidden this way, because the MediaStore stops listing them. `FolderRepository` also filters them out by relative path so they disappear at once, even before the scanner catches up.
 - `DeviceHidingRules.canHide` refuses the volume root, the standard top-level folders and `Android/data|obb`.
-- `DeviceStorage` abstracts the access check, directory lookup and rescan so the repository is unit-tested against a temp directory.
+- `DeviceStorage` abstracts the access, the marker, the directory lookup and the rescan so the repository is unit-tested against a temp directory.
 
 ### 8c. Settings backup
 - `data/backup/BackupCodec`: the file format (`format: "ultimategallery-settings"`, `schema: 1`) with the preferences and the profiles (as produced by `ProfileCodec`). Reading is tolerant and defensive: unknown keys and enums fall back to defaults, and every value is clamped to the range the app allows (columns, quality, placements, file name pattern, destination without `..`). Files over 1 MB are refused.

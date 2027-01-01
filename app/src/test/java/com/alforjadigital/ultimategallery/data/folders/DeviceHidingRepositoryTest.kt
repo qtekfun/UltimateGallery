@@ -21,12 +21,25 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class DeviceHidingRepositoryTest {
     private class FakeStorage(val dirs: Map<Long, File>) : DeviceStorage {
-        var access = true
+        /** Folders the user has allowed. */
+        val allowed = mutableSetOf<File>()
         val scanned = mutableListOf<File>()
 
-        override fun hasAllFilesAccess() = access
-
         override suspend fun directoryOf(bucketId: Long) = dirs[bucketId]
+
+        override fun pickerUri(dir: File): Uri? = Uri.fromFile(dir)
+
+        override fun keepAccess(picked: Uri) {
+            allowed += File(checkNotNull(picked.path))
+        }
+
+        override fun hasAccess(dir: File) = allowed.any { dir.startsWith(it) }
+
+        override fun exists(dir: File) = dir.isDirectory
+
+        override suspend fun addMarker(dir: File) = File(dir, ".nomedia").let { it.exists() || it.createNewFile() }
+
+        override suspend fun removeMarker(dir: File) = File(dir, ".nomedia").let { !it.exists() || it.delete() }
 
         override suspend fun rescan(dir: File) {
             scanned += dir
@@ -49,7 +62,7 @@ class DeviceHidingRepositoryTest {
         root = temp.newFolder("volume")
         trips = File(root, "Pictures/Trips").apply { mkdirs() }
         File(trips, "photo.jpg").writeText("not really a photo")
-        storage = FakeStorage(mapOf(7L to trips))
+        storage = FakeStorage(mapOf(7L to trips)).apply { allowed += trips }
         repo = DeviceHidingRepository(stores.database().deviceHiddenFolderDao(), storage)
     }
 
@@ -83,11 +96,39 @@ class DeviceHidingRepositoryTest {
     }
 
     @Test
-    fun nothingHappensWithoutAccess() = runTest(stores.dispatcher) {
-        storage.access = false
+    fun nothingHappensUntilTheUserAllowsTheFolder() = runTest(stores.dispatcher) {
+        storage.allowed.clear()
         assertEquals(DeviceHideResult.NO_ACCESS, repo.hide(folder))
         assertFalse(File(trips, ".nomedia").exists())
         assertTrue(repo.observe().first().isEmpty())
+
+        assertEquals(DeviceHideResult.DONE, repo.hide(folder, picked = repo.pickerUri(folder)))
+        assertTrue(File(trips, ".nomedia").exists())
+    }
+
+    @Test
+    fun aFolderAboveIsEnough() = runTest(stores.dispatcher) {
+        storage.allowed.clear()
+        assertEquals(DeviceHideResult.DONE, repo.hide(folder, picked = Uri.fromFile(File(root, "Pictures"))))
+    }
+
+    @Test
+    fun anotherFolderIsRefused() = runTest(stores.dispatcher) {
+        storage.allowed.clear()
+        assertEquals(DeviceHideResult.WRONG_FOLDER, repo.hide(folder, picked = Uri.fromFile(File(root, "Movies"))))
+        assertFalse(File(trips, ".nomedia").exists())
+    }
+
+    @Test
+    fun aFolderHiddenByAnEarlierVersionIsShownOnceAllowed() = runTest(stores.dispatcher) {
+        repo.hide(folder)
+        storage.allowed.clear()
+        assertEquals(DeviceHideResult.NO_ACCESS, repo.show(trips.path))
+        assertTrue(File(trips, ".nomedia").exists())
+        assertEquals(1, repo.observe().first().size)
+
+        assertEquals(DeviceHideResult.DONE, repo.show(trips.path, picked = repo.pickerUri(trips.path)))
+        assertFalse(File(trips, ".nomedia").exists())
     }
 
     @Test

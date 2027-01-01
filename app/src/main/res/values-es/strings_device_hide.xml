@@ -6,10 +6,11 @@
   <string name="hide_on_device_title">¿Ocultar «%1$s» en el dispositivo?</string>
   <string name="hide_on_device_body">Se añade un archivo oculto .nomedia a la carpeta. Sus fotos y vídeos dejan de aparecer en todas las galerías, también en esta, y las apps de copia en la nube pueden dejar de subirlos. No se borra ni se modifica nada, y puedes volver a mostrar la carpeta desde Ajustes → Carpetas.</string>
   <string name="hide_on_device_confirm">Ocultar en el dispositivo</string>
-  <string name="all_files_access_title">¿Permitir acceso a todos los archivos?</string>
-  <string name="all_files_access_body">Android solo deja a una app crear o borrar un archivo .nomedia en otra carpeta con «Acceso a todos los archivos». UltimateGallery no lo usa para nada más: nunca lee, modifica ni sube tus archivos.</string>
-  <string name="all_files_access_open">Abrir ajustes</string>
-  <string name="all_files_access_denied">No se ha hecho: no se concedió el acceso a todos los archivos</string>
+  <string name="folder_access_title">Elige «%1$s» en la pantalla siguiente</string>
+  <string name="folder_access_body">Android abre su selector en esta carpeta. Toca «Usar esta carpeta» y luego «Permitir». UltimateGallery solo tendrá acceso a esa carpeta, para añadir o borrar su archivo .nomedia: nunca modifica ni sube tus fotos.</string>
+  <string name="folder_access_open">Continuar</string>
+  <string name="folder_access_denied">No se ha hecho: no se eligió la carpeta</string>
+  <string name="folder_access_wrong">No se ha hecho: se eligió otra carpeta</string>
   <string name="folder_hidden_on_device">«%1$s» está oculta en el dispositivo</string>
   <string name="folder_shown_on_device">«%1$s» vuelve a estar visible</string>
   <string name="device_hide_not_allowed">Esta carpeta no se puede ocultar en el dispositivo</string>

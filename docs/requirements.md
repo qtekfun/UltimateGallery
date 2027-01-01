@@ -27,7 +27,7 @@ Priority: watermark flow first, then the rest of the gallery.
 ### 2.3 Hidden folders
 - R9. Two ways to hide a folder:
   - **In this app** (default): removes it from this app's views only. Nothing is changed on disk.
-  - **On the whole device** (R9b): an empty `.nomedia` file is created in the folder, so every gallery app (this one included) stops showing it. Only offered on explicit request, after a confirmation that explains the effect (other galleries, cloud backup apps). Needs "All files access" (`MANAGE_EXTERNAL_STORAGE`), asked for only at that moment with an explanation; nothing else uses it. Originals are never touched: only the marker is created or deleted.
+  - **On the whole device** (R9b): an empty `.nomedia` file is created in the folder, so every gallery app (this one included) stops showing it. Only offered on explicit request, after a confirmation that explains the effect (other galleries, cloud backup apps). The user allows that folder, and only that one, in the system's folder picker, at that moment and with an explanation. Originals are never touched: only the marker is created or deleted.
 - R9b. Folders hidden on the device are listed in Settings → Folders ("Hidden on the device") with a **Show** action that deletes the `.nomedia`. Not offered for the volume root, the standard top-level folders (DCIM, Pictures, Download...; the scanner ignores a `.nomedia` there) or `Android/data|obb`.
 - R10. Long press a folder → **Hide in this app** (a snackbar offers Undo) or **Hide on the whole device…**.
 - R11. Settings → **Folders**: complete list of all folders with thumbnail, name, path, count and a switch hidden/visible.

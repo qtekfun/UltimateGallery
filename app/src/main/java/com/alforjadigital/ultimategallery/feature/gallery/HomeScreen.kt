@@ -127,9 +127,8 @@ fun HomeScreen(
     }
     val resources = LocalResources.current
     var confirmDeviceHide by remember { mutableStateOf<Folder?>(null) }
-    val withAllFilesAccess = rememberAllFilesAccessGate(viewModel::hasAllFilesAccess) {
-        scope.launch { snackbar.showSnackbar(resources.getString(R.string.all_files_access_denied)) }
-    }
+    val accessRequest by viewModel.accessRequest.collectAsStateWithLifecycle()
+    accessRequest?.let { FolderAccessDialog(it, onPicked = viewModel::onFolderPicked, onDismiss = viewModel::dismissAccessRequest) }
     LaunchedEffect(viewModel) {
         viewModel.deviceHideEvents.collect { event ->
             val message = event.result.errorMessage()?.let(resources::getString)
@@ -143,7 +142,7 @@ fun HomeScreen(
             folderName = folder.name,
             onConfirm = {
                 confirmDeviceHide = null
-                withAllFilesAccess { viewModel.hideOnDevice(folder) }
+                viewModel.hideOnDevice(folder)
             },
             onDismiss = { confirmDeviceHide = null }
         )

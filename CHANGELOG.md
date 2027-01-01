@@ -3,39 +3,25 @@
 All notable changes to UltimateGallery. Versions follow [SemVer](https://semver.org/); the
 same text is kept under `fastlane/metadata/android/*/changelogs` for F-Droid.
 
-## [1.1.0-rc6]
+## [1.1.0]
+
+It gathers everything of the release candidates of 1.1.0.
 
 - New package name: `com.alforjadigital.ultimategallery`. Android sees a new app: it installs next to the old one and does not take its data.
-
-## [1.1.0-rc5]
-
 - The name under the icon follows the phone's language: Galería in Spanish.
-
-## [1.1.0-rc4]
-
 - New app icon, in the style of the other apps of the suite.
-
-## [1.1.0-rc3]
-
 - The icon on the home screen now says Gallery. The app keeps its full name, UltimateGallery, in the system settings and inside the app.
-
-## [1.1.0-rc2]
-
-Photo editor fixes (pre-release).
-
 - Pinch with two fingers to zoom into the photo in every editor tool, and drag with two fingers to move around. Pinching no longer paints, blurs or draws.
 - Painting while zoomed in lands under your finger, so you can pixelate small details.
 - Double tap zooms in Adjust and Filters; the zoom button goes back to the whole photo.
-
-## [1.1.0-rc1]
-
-Photo editor (pre-release).
-
 - A new editor, next to crop and rotate in the viewer: brightness, contrast, exposure, saturation, warmth, sharpness and vignette, plus filters with intensity.
 - Draw with a pen or highlighter, add lines, arrows, rectangles and ellipses, and text notes you can move, resize and turn.
 - Blur or pixelate faces, plates or anything else with a brush.
 - Remove the background without any network or model: automatic for plain backgrounds, tap to remove areas, brushes to erase or restore, and soft edges. Keep it transparent (saved as PNG) or fill it with a color.
 - One undo history for every tool, press and hold to compare with the original, and your save setting (copy, overwrite or ask).
+- Hiding a folder on the whole device no longer needs access to all files: you choose that folder in Android's own picker, and the app reaches nothing else. To show a folder you hid with an earlier version, choose it once.
+- About no longer links to the source code.
+- Built, signed and published from the project's own server.
 
 ## [1.0.1]
 
