@@ -5,6 +5,14 @@ photos, place one watermark with your fingers (position, size, rotation), previe
 and export them all. Built for product photos (for example online marketplace listings), and growing into a
 complete gallery.
 
+[![CI](https://github.com/alforjadigital/UltimateGallery/actions/workflows/ci.yml/badge.svg)](https://github.com/alforjadigital/UltimateGallery/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/alforjadigital/UltimateGallery?sort=semver)](https://github.com/alforjadigital/UltimateGallery/releases/latest)
+
+<p align="center">
+  <a href="https://github.com/alforjadigital/UltimateGallery/releases/latest"><img src="https://raw.githubusercontent.com/rubenpgrady/get-it-on-github/refs/heads/main/get-it-on-github.png" alt="Get it on GitHub" height="80"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/alforjadigital/UltimateGallery"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
+</p>
+
 Part of the Ultimate family of apps. Package: `com.alforjadigital.ultimategallery`.
 
 ## Highlights
@@ -25,7 +33,7 @@ Part of the Ultimate family of apps. Package: `com.alforjadigital.ultimategaller
 
 ## Status
 
-Version 1.0 is out. Releases, with the signed APK attached, are linked from <https://alforjadigital.com>;
+Version 1.0 is out. Releases, with the signed APK attached, are on [GitHub](https://github.com/alforjadigital/UltimateGallery/releases/latest);
 F-Droid submission is next.
 
 ## Build
