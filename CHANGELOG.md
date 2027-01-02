@@ -5,6 +5,8 @@ same text is kept under `fastlane/metadata/android/*/changelogs` for F-Droid.
 
 ## [Unreleased]
 
+## [1.1.1]
+
 - A link to the source code, in Settings. The code is public again.
 
 ## [1.1.0]

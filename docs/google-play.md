@@ -1,6 +1,6 @@
 # Google Play
 
-The app is not in the Play Console yet. The first bundle goes by hand, as Google requires: create the app there, upload the bundle of the **Release** workflow (signed with the upload key) to internal testing, and give the service account permission on it. Until `PLAY_SERVICE_ACCOUNT_JSON` is in this repository, the job below does nothing.
+The app exists in the Play Console. Without `PLAY_SERVICE_ACCOUNT_JSON`, or if the service account has no permission on the app, nothing reaches Google Play.
 
 ## Every release goes by itself
 
