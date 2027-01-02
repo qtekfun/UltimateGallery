@@ -1,5 +1,6 @@
 package com.alforjadigital.ultimategallery.feature.gallery
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alforjadigital.ultimategallery.data.folders.DetectedAppFolders
@@ -46,6 +47,12 @@ class HomeViewModel @Inject constructor(
     private val _deviceHideEvents = Channel<DeviceHideEvent>(Channel.BUFFERED)
     val deviceHideEvents: Flow<DeviceHideEvent> = _deviceHideEvents.receiveAsFlow()
 
+    private var hiding: Folder? = null
+    private val _accessRequest = MutableStateFlow<FolderAccessRequest?>(null)
+
+    /** The folder to ask the user for, or null when none is needed. */
+    val accessRequest: StateFlow<FolderAccessRequest?> = _accessRequest.asStateFlow()
+
     private val _showHidden = MutableStateFlow(false)
 
     /** Whether hidden folders are listed too (only offered in the watermark picker). */
@@ -78,11 +85,33 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch { folders.unhide(listOf(bucketId)) }
     }
 
-    fun hasAllFilesAccess(): Boolean = deviceHiding.hasAccess()
-
-    /** Hides [folder] on the whole device with a `.nomedia`; the caller has confirmed it and secured the access. */
+    /** Hides [folder] on the whole device with a `.nomedia`; asks for the folder first if it isn't allowed yet. */
     fun hideOnDevice(folder: Folder) {
-        viewModelScope.launch { _deviceHideEvents.send(DeviceHideEvent(folder, deviceHiding.hide(folder))) }
+        viewModelScope.launch {
+            val result = deviceHiding.hide(folder)
+            if (result == DeviceHideResult.NO_ACCESS) {
+                hiding = folder
+                _accessRequest.value = FolderAccessRequest(folder.name, deviceHiding.pickerUri(folder))
+            } else {
+                _deviceHideEvents.send(DeviceHideEvent(folder, result))
+            }
+        }
+    }
+
+    /** The answer of the folder picker: null when the user left it. */
+    fun onFolderPicked(picked: Uri?) {
+        val folder = hiding
+        dismissAccessRequest()
+        if (folder == null) return
+        viewModelScope.launch {
+            val result = if (picked == null) DeviceHideResult.NO_ACCESS else deviceHiding.hide(folder, picked)
+            _deviceHideEvents.send(DeviceHideEvent(folder, result))
+        }
+    }
+
+    fun dismissAccessRequest() {
+        hiding = null
+        _accessRequest.value = null
     }
 
     /** Hides the apps' folders (and future ones of the same apps); nothing is hidden without this call. */

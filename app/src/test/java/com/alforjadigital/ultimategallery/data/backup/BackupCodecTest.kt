@@ -78,8 +78,8 @@ class BackupCodecTest {
         val decoded = BackupCodec.decode(backup(JSONObject().put("themeMode", "NEON").put("hapticsEnabled", true)))!!
         val d = AppSettings()
         assertEquals(d.themeMode, decoded.settings!!.themeMode)
-        assertTrue(decoded.settings!!.hapticsEnabled)
-        assertEquals(d.photoGridColumns, decoded.settings!!.photoGridColumns)
+        assertTrue(decoded.settings.hapticsEnabled)
+        assertEquals(d.photoGridColumns, decoded.settings.photoGridColumns)
     }
 
     @Test

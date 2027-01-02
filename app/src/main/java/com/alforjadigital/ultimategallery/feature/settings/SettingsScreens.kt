@@ -38,7 +38,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,15 +50,14 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alforjadigital.ultimategallery.R
 import com.alforjadigital.ultimategallery.core.ui.MediaThumb
 import com.alforjadigital.ultimategallery.data.db.DeviceHiddenFolderEntity
+import com.alforjadigital.ultimategallery.feature.gallery.FolderAccessDialog
 import com.alforjadigital.ultimategallery.feature.gallery.appFolderLabel
 import com.alforjadigital.ultimategallery.feature.gallery.errorMessage
-import com.alforjadigital.ultimategallery.feature.gallery.rememberAllFilesAccessGate
-import kotlinx.coroutines.launch
 
 /** One entry of the settings home. */
 class SettingsEntry(val icon: ImageVector, val title: Int, val summary: Int, val onClick: () -> Unit)
@@ -116,11 +114,9 @@ fun FoldersSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier, vie
     val states by viewModel.folderStates.collectAsStateWithLifecycle()
     val onDevice by viewModel.deviceHidden.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
     val resources = LocalResources.current
-    val withAllFilesAccess = rememberAllFilesAccessGate(viewModel::hasAllFilesAccess) {
-        scope.launch { snackbar.showSnackbar(resources.getString(R.string.all_files_access_denied)) }
-    }
+    val accessRequest by viewModel.accessRequest.collectAsStateWithLifecycle()
+    accessRequest?.let { FolderAccessDialog(it, onPicked = viewModel::onFolderPicked, onDismiss = viewModel::dismissAccessRequest) }
     LaunchedEffect(viewModel) {
         viewModel.deviceShowEvents.collect { event ->
             snackbar.showSnackbar(event.result.errorMessage()?.let(resources::getString) ?: resources.getString(R.string.folder_shown_on_device, event.name))
@@ -137,7 +133,7 @@ fun FoldersSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier, vie
                 if (onDevice.isNotEmpty()) {
                     item { SectionHeader(R.string.folders_hidden_on_device, R.string.folders_hidden_on_device_note) }
                     items(onDevice, key = { "device:" + it.path }) { folder ->
-                        DeviceHiddenRow(folder, onShow = { withAllFilesAccess { viewModel.showOnDevice(folder) } })
+                        DeviceHiddenRow(folder, onShow = { viewModel.showOnDevice(folder) })
                     }
                     item { SectionHeader(R.string.folders_in_app, R.string.folders_hidden_note) }
                 } else {

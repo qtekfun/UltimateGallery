@@ -1,8 +1,6 @@
 package com.alforjadigital.ultimategallery.feature.settings
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,10 +15,8 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -30,10 +26,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alforjadigital.ultimategallery.BuildConfig
 import com.alforjadigital.ultimategallery.R
+import com.alforjadigital.ultimategallery.core.ui.ValueSlider
 import com.alforjadigital.ultimategallery.data.prefs.SaveBehavior
 import com.alforjadigital.ultimategallery.data.prefs.ThemeMode
 import com.alforjadigital.ultimategallery.feature.gallery.MAX_FOLDER_COLUMNS
@@ -45,8 +42,6 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
-
-private const val SOURCE_URL = "https://github.com/qtekfun/UltimateGallery"
 
 @Composable
 private fun <T> RadioGroup(options: List<Pair<T, Int>>, selected: T, onSelect: (T) -> Unit) {
@@ -135,7 +130,7 @@ private fun ColumnsSlider(label: String, value: Int, min: Int, max: Int, onChang
             Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
             Text(value.toString(), style = MaterialTheme.typography.bodyLarge)
         }
-        Slider(value = value.toFloat(), onValueChange = { onChange(it.roundToInt()) }, valueRange = min.toFloat()..max.toFloat(), steps = max - min - 1)
+        ValueSlider(value = value.toFloat(), onValueChange = { onChange(it.roundToInt()) }, valueRange = min.toFloat()..max.toFloat(), steps = max - min - 1)
     }
 }
 
@@ -215,9 +210,6 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    TextButton(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_URL))) } }) {
-                        Text(stringResource(R.string.about_source))
-                    }
                 }
             }
             item { SectionTitle(stringResource(R.string.about_open_source)) }

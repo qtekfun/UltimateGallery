@@ -40,7 +40,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,6 +64,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.alforjadigital.ultimategallery.R
+import com.alforjadigital.ultimategallery.core.ui.ValueSlider
 import com.alforjadigital.ultimategallery.domain.edit.AdjustKind
 import com.alforjadigital.ultimategallery.domain.edit.Annotation
 import com.alforjadigital.ultimategallery.domain.edit.BackgroundFill
@@ -382,7 +382,7 @@ private fun ValueSlider(
             Text(label, style = MaterialTheme.typography.labelLarge)
             Text(text, style = MaterialTheme.typography.labelLarge)
         }
-        Slider(
+        ValueSlider(
             value = value,
             onValueChange = { raw ->
                 val snapped = if (signed && abs(raw) < DETENT) 0f else raw

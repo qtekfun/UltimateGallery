@@ -23,7 +23,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.alforjadigital.ultimategallery.R
+import com.alforjadigital.ultimategallery.core.ui.ValueSlider
 import com.alforjadigital.ultimategallery.domain.watermark.Orientation
 import com.alforjadigital.ultimategallery.domain.watermark.TextStyleSpec
 import com.alforjadigital.ultimategallery.domain.watermark.WatermarkProfile
@@ -181,7 +181,7 @@ fun LabeledSlider(
                 )
             }
         }
-        Slider(value = value.coerceIn(range.start, range.endInclusive), onValueChange = onChange, valueRange = range, steps = steps)
+        ValueSlider(value = value.coerceIn(range.start, range.endInclusive), onValueChange = onChange, valueRange = range, steps = steps)
     }
 }
 

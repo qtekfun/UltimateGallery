@@ -43,7 +43,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -78,6 +77,7 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -85,10 +85,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.alforjadigital.ultimategallery.R
+import com.alforjadigital.ultimategallery.core.ui.ValueSlider
 import com.alforjadigital.ultimategallery.data.edit.CropRect
 import com.alforjadigital.ultimategallery.data.prefs.SaveBehavior
 import kotlin.math.abs
@@ -299,7 +300,7 @@ private fun AspectChips(selected: AspectRatio, enabled: Boolean, onSelect: (Aspe
 
 @Composable
 private fun StraightenSlider(degrees: Float, enabled: Boolean, source: MutableInteractionSource, haptics: HapticFeedback, onChange: (Float) -> Unit) {
-    val value = String.format(androidx.compose.ui.text.intl.Locale.current.platformLocale, "%.1f", degrees)
+    val value = String.format(LocalLocale.current.platformLocale, "%.1f", degrees)
     val label = stringResource(R.string.crop_straighten)
     val described = stringResource(R.string.crop_straighten_state, value)
     Column {
@@ -307,7 +308,7 @@ private fun StraightenSlider(degrees: Float, enabled: Boolean, source: MutableIn
             Text(label, style = MaterialTheme.typography.labelLarge)
             Text(stringResource(R.string.crop_straighten_value, value), style = MaterialTheme.typography.labelLarge)
         }
-        Slider(
+        ValueSlider(
             value = degrees,
             onValueChange = { raw ->
                 val snapped = if (abs(raw) < DETENT_DEGREES) 0f else (raw * STRAIGHTEN_STEP).roundToInt() / STRAIGHTEN_STEP

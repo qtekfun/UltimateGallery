@@ -25,7 +25,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +37,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.alforjadigital.ultimategallery.R
+import com.alforjadigital.ultimategallery.core.ui.rememberFullSheetState
 import com.alforjadigital.ultimategallery.domain.watermark.FontInfo
 import com.alforjadigital.ultimategallery.domain.watermark.FontKind
 
@@ -61,7 +61,7 @@ internal fun rememberFontFamily(id: String, typefaceOf: (String) -> Typeface?): 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FontPickerSheet(fonts: List<FontInfo>, selectedId: String, sampleText: String, actions: EditorActions, onSelect: (String) -> Unit, onDismiss: () -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberFullSheetState()) {
         FontPickerContent(fonts, selectedId, sampleText, actions, onSelect, onDismiss)
     }
 }
