@@ -186,6 +186,7 @@
   <string name="about_license">Licensed under GPL-3.0-or-later.</string>
   <string name="about_privacy">No network access, no Google Play Services, no analytics.</string>
   <string name="about_open_source">Open-source licenses</string>
+  <string name="about_source">Source code and issues</string>
   <plurals name="result_summary_ok">
     <item quantity="one">%1$d photo exported to %2$s</item>
     <item quantity="other">%1$d photos exported to %2$s</item>
