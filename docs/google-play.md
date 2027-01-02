@@ -4,7 +4,7 @@ The app exists in the Play Console. Without `PLAY_SERVICE_ACCOUNT_JSON`, or if t
 
 ## Every release goes by itself
 
-The last job of `release.yml`, `play`, signs the bundle and sends it to internal testing with `tools/release/play_upload.py` and the notes of `fastlane/metadata`. It never touches another track: closed testing, open testing and production are always done by a person in the console.
+`release.yml` signs the bundle with the upload key in its job `sign-bundle` and keeps it in the release, next to the APK, with its SHA-256. The last job, `play`, sends that same file to internal testing with `tools/release/play_upload.py` and the notes of `fastlane/metadata`. It never touches another track: closed testing, open testing and production are always done by a person in the console.
 
 It runs after the release is published. If Google refuses, the release is out all the same and only that job has to be run again. The **Release** workflow run by hand signs the bundle and logs in to Google, and sends nothing.
 
