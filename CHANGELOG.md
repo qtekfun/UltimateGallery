@@ -3,6 +3,10 @@
 All notable changes to UltimateGallery. Versions follow [SemVer](https://semver.org/); the
 same text is kept under `fastlane/metadata/android/*/changelogs` for F-Droid.
 
+## [Unreleased]
+
+- A link to the source code, in Settings. The code is public again.
+
 ## [1.1.0]
 
 It gathers everything of the release candidates of 1.1.0.
