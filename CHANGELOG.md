@@ -5,6 +5,11 @@ same text is kept under `fastlane/metadata/android/*/changelogs` for F-Droid.
 
 ## [Unreleased]
 
+### Added
+
+- Every release also carries the app bundle for Google Play (`.aab`), signed with the upload key. It cannot be
+  installed on a phone: use the APK.
+
 ## [1.1.1]
 
 - A link to the source code, in Settings. The code is public again.
